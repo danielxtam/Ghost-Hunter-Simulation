@@ -54,7 +54,6 @@ void populateRooms(HouseType* house) {
     addRoom(&house->rooms, living_room);
     addRoom(&house->rooms, garage);
     addRoom(&house->rooms, utility_room);
-    
 }
 
 // this function cleans up the houses allocated memory

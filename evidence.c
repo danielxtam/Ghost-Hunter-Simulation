@@ -19,7 +19,6 @@ void addEvidence(EvidenceListType* evList, EvidenceType evidence) {
         evList->tail->next = newNode;
         evList->tail = newNode;
     }
-    
 }
 
 //removeEvidence takes a piece of evidence and removes it to a Evidence linked-list

@@ -2,6 +2,8 @@
 
 A multithreaded C simulation of a ghost hunt. Four hunters explore a haunted house while a ghost wanders the rooms and leaves behind evidence. The hunters try to collect enough evidence to identify the ghost before they get too scared or bored and give up.
 
+The ghost and each hunter run on their own thread (5 threads in total), and they share the house, so access to rooms and evidence lists is protected with semaphores.
+
 ## How It Works
 
 - **The house** is made up of connected rooms. Each room tracks its hunters, its ghost (if present), and any evidence left behind.
@@ -42,7 +44,9 @@ To identify the ghost, the hunters' devices must cover all three types it can le
 ## Requirements
 
 - GCC
-- POSIX threads and semaphores (Linux or macOS)
+- Linux with POSIX threads and unnamed POSIX semaphores (developed on Ubuntu)
+
+macOS is not supported: it does not implement unnamed semaphores (sem_init), which this project relies on. On a Mac, run it in a Linux VM, container, or similar.
 
 ## Build and Run
 
@@ -96,8 +100,4 @@ Simulation settings can be changed in `defs.h`:
 | `LOGGING` | Set to `C_TRUE` or `C_FALSE` to toggle event logging |
 
 ## Notes
-- The program is hardcoded to prompt for exactly four hunters.
-
-## Author
-
-[danielxtam](https://github.com/danielxtam)
+- The program is hardcoded to prompt for exactly four hunters. NUM_HUNTERS in defs.h sizes the hunter lists, but main.c is written out for four hunters so changing the constant alone is not enough.

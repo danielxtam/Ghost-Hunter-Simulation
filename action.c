@@ -12,7 +12,6 @@ void leaveEvidence(GhostType* ghost) {
     // log
     l_ghostEvidence(evidence, ghost->room->name);
     sem_post(&ghost->room->evidenceList->semaphore);
-
 }
 
 //ghostMove chooses a room to go to and has the ghost be inserted to a connected room and removed from it's previous room 
@@ -76,7 +75,6 @@ void hunterMove(HunterType* hunter) {
     // log
     l_hunterMove(hunter->name, newRoom->name);
     sem_post(&newRoom->semaphore);
-
 }
 
 //hunterCollect has a hunter take a piece of evidence and add it to a Evidence masterlist and remove it from the room 
@@ -93,9 +91,7 @@ void hunterCollect(HunterType* hunter) {
         return;
     }
 
-
     int found = 0;
-
 
     // traverse the evidence list in the hunters room until we find a piece of evidence that matches our type
     while (current != NULL) {
@@ -105,15 +101,11 @@ void hunterCollect(HunterType* hunter) {
             found = 1;
             break;
         }
-
-
         current = current->next;
     }
 
-
     // matching evidence type is found, we should collect it
     if (found == 1) {
-
 
         current = hunter->collectedEvidence->head;
         // traverse the list of evidence collected
@@ -124,8 +116,6 @@ void hunterCollect(HunterType* hunter) {
                 sem_post(&hunter->collectedEvidence->semaphore);
                 return;
             }
-
-
             current = current->next;
         }
         
@@ -217,7 +207,6 @@ void* ghostMain(void* ptr){
         
         usleep(100000);
     }
-    
 }
 
 

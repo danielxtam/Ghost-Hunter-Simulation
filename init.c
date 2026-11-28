@@ -6,7 +6,6 @@ void initEvidenceList(EvidenceListType *evList) {
     evList->head = NULL;
     evList->tail = NULL;
     sem_init(&evList->semaphore,0,1);
-
 }
 
 //InitRoomList initializes an room list
@@ -14,7 +13,6 @@ void initEvidenceList(EvidenceListType *evList) {
 void initRoomList(RoomListType *roomList) {
     roomList->head = NULL;
     roomList->tail = NULL;
-
 }
 
 //InitHouse initializes a house, it's evidencelist and it's roomlist
